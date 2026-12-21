@@ -2,7 +2,7 @@
 name: skia-vector
 description: >
   当用户提出“作矢量图”“画矢量图”“生成矢量图”“做矢量海报 / 矢量插画 / 矢量封面”，或明确要求用 Python + Skia 绘制时，加载并遵循本技能。它先把提示词的表层要求、隐含情绪、用途与限制转译成设计命题，再用 Skia 的路径、渐变、字形、图层编程作画，从同一绘制函数导出纯矢量 SVG、PDF 和 PNG 预览，最后做美学、排版与矢量纯度验收。用户说“矢量图”时，本技能是默认选择；不要改成位图生成、贴图拼接或泛化的手写 SVG 模板。适用于海报、封面、插画、节气 / 文化视觉、装饰图形、信息艺术与图标；不用于照片级位图、修图、3D 渲染或网页界面开发。
-version: "1.0.0"
+version: "1.1.0"
 display_name: "Skia 矢量绘图"
 ---
 
@@ -171,3 +171,4 @@ python <SKILL_ROOT>/scripts/check_vector.py out
 | `scripts/skia_kit.py` | 可直接导入的绘图与三格式导出辅助库（只依赖 skia-python） |
 | `scripts/check_vector.py` | 矢量纯度与文件健康验收器；SVG 用标准库，PDF 深检需 `pymupdf` |
 | `examples/winter-solstice/` | 可直接运行的完整 demo《冬至》及其提示词、设计解读与输出，适合作为起稿的工艺参考，不要照抄题材 |
+| `examples/drinking-the-fog/` | 英文 Nature 风格科学示意图 demo：从沙丘、微表面到仿生装置的三尺度叙事，全部标签为英文，含源码、SVG / PDF / PNG 与英文设计复盘。做科学示意图或图形摘要时优先参考其面板、图例、引线与事实边界处理方式 |

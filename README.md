@@ -12,6 +12,22 @@
 
 `skia-vector` 是一份面向 DeepSeek Harness（DSH）的中文 AI 绘图技能。当你说“**作矢量图**”时，它不会调用位图生成模型、拼贴素材或套通用 SVG 模板，而是先理解题意，再写 Python + Skia 代码从零作画，最后交付可无限缩放的真矢量成品。
 
+## 示例二 · Drinking the Fog｜英文科学示意图
+
+[![Drinking the Fog：从沙丘上的甲虫、润湿性微表面，到仿生集雾装置的三面板科学示意图](examples/drinking-the-fog/out/drinking-the-fog.png)](examples/drinking-the-fog/README.md)
+
+<p align="center"><sub><b>Drinking the Fog</b> · Figure 02 —— 全英文标签的 Nature 风格概念示意图。上图为 1800×1200 PNG 预览，SVG / PDF 成品可无损缩放。</sub></p>
+
+这是本技能的第二张原创示例，采用全英文标签与独立英文说明，主题是**仿生集雾**。纳米布沙漠的清晨，雾随风抵达沙丘；甲虫背上亲水的凸起捕获水滴，疏水的谷地让水滴保持可滚动的路径；工程设计借走这条规则，让雾滴在相间的亲水 / 疏水条纹上长大、合并，再靠重力落入漏斗和样品瓶。
+
+全图用一条尺度链讲清一个机制：**a · 景观**（“Fog arrives on the wind”）→ **b · 微表面**（“A surface that sorts water”）→ **c · 装置**（“From surface to harvester”）。珊瑚色始终代表亲水、深青代表疏水、青色代表水；b 中从右到左的 CATCH → GROW → COALESCE → ROLL OFF 保持与 a 中甲虫朝左的解剖方向一致。标题、标签、图例与脚注均为英文，采用克制的暖纸底、无衬线字、细引线和图版编号；科学示意所依据的经典假说与仍然存在的讨论，明确写在图注与 [英文设计说明](examples/drinking-the-fog/README.md) 中。
+
+**图文过程**：[英文设计说明与完整提示词](examples/drinking-the-fog/README.md) · [绘制源码](examples/drinking-the-fog/fog_harvester.py)
+
+**成品**：[SVG](examples/drinking-the-fog/out/drinking-the-fog.svg) · [PDF](examples/drinking-the-fog/out/drinking-the-fog.pdf) · [PNG 预览](examples/drinking-the-fog/out/drinking-the-fog.png)
+
+**验收**：1800×1200 画幅；重跑三格式逐字节一致。SVG 实测 `path×419`、`ellipse×605`、`rect×8`，`<image>×0`、`<text>×0`；PDF 1 页 1800×1200 pt，724 条矢量绘制指令，内嵌位图 0，14 个嵌入字体均为 Type0。Edge 渲染 SVG、PyMuPDF 渲染 PDF 均与 Skia 预览一致。
+
 ## 设计观
 
 - **先理解，再动笔。** 先分清字面要求、隐含情绪与使用场景，把理解收束成一句设计命题，再决定母题、构图、颜色、字体和细节。
@@ -70,9 +86,10 @@ python3 -m pip install skia-python
 | [`references/skia-recipes.md`](references/skia-recipes.md) | Skia 配方：可复制代码、可变字体、渐变、路径、裁剪、导出与踩坑表 |
 | [`scripts/skia_kit.py`](scripts/skia_kit.py) | 可复用的绘图工具：颜色、渐变、排版、渐变光晕、三格式导出 |
 | [`scripts/check_vector.py`](scripts/check_vector.py) | 验收器：SVG 结构检查；PDF 页数 / 位图 / 矢量绘制与字体检查 |
+| [`examples/drinking-the-fog/`](examples/drinking-the-fog/) | 英文科学示意图示例 Drinking the Fog：三尺度面板、英文标签、源码、英文设计复盘与 SVG / PDF / PNG |
 | [`examples/winter-solstice/`](examples/winter-solstice/) | 完整示例《冬至》：源码、提示词、设计解读、SVG / PDF / PNG |
 
-## 示例：《冬至》
+## 示例一 · 《冬至》｜现代东方矢量海报
 
 提示词（为演示技能而设计的原创概念）：
 
@@ -98,8 +115,8 @@ python check_vector.py out
 
 - 实测环境：Windows 11 · Python 3.13.3 · skia-python 144.1。
 - 作画只依赖 Python 与 `skia-python`；可选 `pymupdf` 用于 PDF 深度验收。
-- 示例使用系统字体 Noto Serif SC VF、Bahnschrift 与 Georgia，字体文件不随仓库分发。非 Windows 环境请换成已安装的对应字体并重新目检；`skia_kit.find_font()` 会在缺字体时明确报错。
-- 示例是原创概念海报，不对应真实活动或具体年份。
+- 《冬至》使用系统字体 Noto Serif SC VF、Bahnschrift 与 Georgia；《Drinking the Fog》使用 Arial 与 Georgia Italic。字体文件不随仓库分发，非 Windows 环境请换成已安装的对应字体并重新目检；`skia_kit.find_font()` 会在缺字体时明确报错。
+- 两个示例都是原创概念作品：一个不对应真实活动或具体年份；一个遵循经典科学假说并明确标注为 not to scale 的简化示意，不构成实验数据或性能结论。
 
 ---
 

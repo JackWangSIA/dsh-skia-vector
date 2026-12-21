@@ -12,6 +12,22 @@
 
 `skia-vector` is a Chinese-language AI drawing skill for DeepSeek Harness (DSH). When you ask it to make a vector graphic, it does not call a raster image model, collage stock assets, or copy a generic SVG template. It first understands the brief, then writes Python + Skia code to draw the artwork from scratch, and finally delivers genuine vector files that scale cleanly.
 
+## Demo 02 · Drinking the Fog — an English-language scientific schematic
+
+[![Drinking the Fog: a three-panel Nature-style schematic moving from fog on a Namib dune, to a wettability-patterned beetle surface, to a bioinspired fog harvester.](examples/drinking-the-fog/out/drinking-the-fog.png)](examples/drinking-the-fog/README.md)
+
+<p align="center"><sub><b>Drinking the Fog</b> · Figure 02 — a Nature-style conceptual schematic with all-English labels. The image above is the 1800×1200 PNG preview; the SVG and PDF deliverables scale without loss.</sub></p>
+
+The new English-language demo turns to **bioinspired fog harvesting**. On a Namib dune at dawn, onshore fog reaches a desert beetle. In the classic wettability-contrast model, hydrophilic summits on its back catch water droplets while hydrophobic valleys leave a clear path for them to roll off toward the mouth. A conceptual collector borrows the rule: alternating wettable and non-wettable stripes let captured fog grow, merge and drain by gravity into a funnel and a vial of clean water.
+
+One scale chain carries the argument — **a · landscape** (“Fog arrives on the wind”) → **b · microsurface** (“A surface that sorts water”) → **c · device** (“From surface to harvester”). Coral consistently means hydrophilic, deep petrol means hydrophobic and cyan means water. The progression in b runs right-to-left (CATCH → GROW → COALESCE → ROLL OFF → to mouth) so it agrees with the beetle facing left in a. Every visible word is in English: a warm-paper grid, sans-serif type, fine leaders and a clear figure number give it the restraint of a journal graphic abstract. The classic, simplified hypothesis and its open questions are stated explicitly in the figure note and in the [English design notes](examples/drinking-the-fog/README.md).
+
+**Read the process:** [English design notes, brief and full iteration log](examples/drinking-the-fog/README.md) · [drawing source](examples/drinking-the-fog/fog_harvester.py)
+
+**Deliverables:** [SVG](examples/drinking-the-fog/out/drinking-the-fog.svg) · [PDF](examples/drinking-the-fog/out/drinking-the-fog.pdf) · [PNG preview](examples/drinking-the-fog/out/drinking-the-fog.png)
+
+**Verification:** 1800 × 1200 canvas. One `draw` function produces byte-identical SVG / PDF / PNG on rerun. SVG: 419 paths, 605 ellipses, 8 rectangles, 37 linear and 54 radial gradients, `<image> × 0`, `<text> × 0`. PDF: one 1800 × 1200 pt page, 724 vector drawing operations, zero raster XObjects, 14 embedded Type0 fonts. Edge (SVG) and PyMuPDF (PDF) renders matched the Skia preview by eye.
+
 ## Design philosophy
 
 - **Understand before drawing.** Separate the literal request, the implied mood, and the context. Turn that reading into a one-sentence design thesis before choosing a motif, composition, palette, type, and details.
@@ -68,9 +84,10 @@ The trigger phrases in the skill description are “作矢量图 / 画矢量图 
 | [`references/skia-recipes.md`](references/skia-recipes.md) | Skia recipes: reusable code for variable fonts, gradients, paths, clipping, export, and troubleshooting |
 | [`scripts/skia_kit.py`](scripts/skia_kit.py) | Reusable helpers for colour, gradients, typesetting, glows, and three-format export |
 | [`scripts/check_vector.py`](scripts/check_vector.py) | Verifier for SVG structure and for PDF pages, raster images, vector operators, and fonts |
+| [`examples/drinking-the-fog/`](examples/drinking-the-fog/) | English-language scientific schematic example: three-scale panels, all-English labels, source, design notes, and SVG / PDF / PNG |
 | [`examples/winter-solstice/`](examples/winter-solstice/) | Complete Winter Solstice example: source, prompt, design notes, and SVG / PDF / PNG |
 
-## Example: Winter Solstice
+## Demo 01 · Winter Solstice
 
 Prompt (an original concept written to demonstrate the skill):
 
@@ -96,8 +113,8 @@ python check_vector.py out
 
 - Tested on Windows 11 · Python 3.13.3 · skia-python 144.1.
 - Drawing depends only on Python and `skia-python`; `pymupdf` is optional for deeper PDF verification.
-- The example uses system fonts Noto Serif SC VF, Bahnschrift, and Georgia. Font files are not bundled. On non-Windows systems, substitute installed equivalents and inspect the render again; `skia_kit.find_font()` raises a clear error when a font is missing.
-- The example is an original concept poster and does not represent a real event or a particular year.
+- Winter Solstice uses system fonts Noto Serif SC VF, Bahnschrift, and Georgia; Drinking the Fog uses Arial and Georgia Italic. Font files are not bundled. On non-Windows systems, substitute installed equivalents and inspect the render again; `skia_kit.find_font()` raises a clear error when a font is missing.
+- Both examples are original concept artwork. Winter Solstice does not represent a real event or a particular year. Drinking the Fog follows a simplified classic hypothesis, is labelled not to scale, and is not presented as experimental data or as a performance claim.
 
 ---
 
